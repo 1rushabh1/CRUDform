@@ -4,7 +4,9 @@ const cors = require("cors");
 require("dotenv").config(); // IMPORTANT
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: "*"
+}));
 app.use(express.json());
 
 mongoose.connect(process.env.MONGO_URI)
