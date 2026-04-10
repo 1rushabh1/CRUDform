@@ -7,7 +7,7 @@ function App() {
   const [editId, setEditId] = useState(null);
 
   const fetchData = async () => {
-    const res = await axios.get("http://localhost:5000/api/expenses");
+    const res = await axios.get("https://crudformbackend-cnj4.onrender.com/api/expenses");
     setData(res.data);
   };
 
@@ -19,10 +19,10 @@ function App() {
     e.preventDefault();
 
     if (editId) {
-      await axios.put(`http://localhost:5000/api/expenses/${editId}`, form);
+      await axios.put(`https://crudformbackend-cnj4.onrender.com/api/expenses/${editId}`, form);
       setEditId(null);
     } else {
-      await axios.post("http://localhost:5000/api/expenses", form);
+      await axios.post("https://crudformbackend-cnj4.onrender.com/api/expenses", form);
     }
 
     setForm({ title: "", amount: "", category: "" });
@@ -30,7 +30,7 @@ function App() {
   };
 
   const handleDelete = async (id) => {
-    await axios.delete(`http://localhost:5000/api/expenses/${id}`);
+    await axios.delete(`https://crudformbackend-cnj4.onrender.com/api/expenses/${id}`);
     fetchData();
   };
 
